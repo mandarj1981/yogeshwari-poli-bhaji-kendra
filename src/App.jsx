@@ -4,7 +4,7 @@ import { BUSINESS, MENU } from './config';
 
 
 function whatsappLink(meal, choice = '') {
-  const message = `Hello ${BUSINESS.name}, I would like to order a ${meal} tiffin${choice ? ` (${choice})` : ''} for [Lunch/Dinner]. Please confirm today's menu and availability.`;
+  const message = `Hello ${BUSINESS.name}, I would like to order a ${meal} tiffin${choice ? ` (${choice})` : ''}. Please confirm today's menu and availability.`;
   return `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
@@ -25,7 +25,7 @@ function App() {
         </a>
         <button className="mobile-toggle" aria-label="Toggle navigation" onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X/> : <Menu/>}</button>
         <nav className={mobileOpen ? 'nav nav-open' : 'nav'}>
-          {['Home','About','Menu','Why Us','Gallery','Contact'].map(item => <a key={item} href={`#${item.toLowerCase().replace(' ','-')}`} onClick={closeMenu}>{item}</a>)}
+          {['Home','About','Menu','Snacks & Sweets','Why Us','Gallery','Contact'].map(item => <a key={item} href={`#${item.toLowerCase().replace(' ','-').replace('&-','')}`} onClick={closeMenu}>{item}</a>)}
           <a className="nav-order" href={orderLink('Lunch')} target="_blank" rel="noreferrer" onClick={closeMenu}>Order now <ArrowUpRight size={16}/></a>
         </nav>
       </header>
@@ -89,6 +89,31 @@ function App() {
           <p className="menu-footnote">Prices are per tiffin. Please message us to confirm today's menu and availability.</p>
         </section>
 
+        <section className="snacks-section section" id="snacks-sweets">
+          <div className="section-heading centered">
+            <div className="eyebrow"><span className="eyebrow-line"/> HOMEMADE SNACKS & SWEETS <span className="eyebrow-line"/></div>
+            <h2>Something sweet,<br/><em>something savoury.</em></h2>
+            <p>Homemade treats and traditional snacks, prepared on request.</p>
+          </div>
+          <div className="snacks-grid">
+            {[
+              ['Rava Ladoos','Sweet, traditional and comforting.'],
+              ['Besan Ladoos','Classic homemade besan ladoos.'],
+              ['Mix Ladoos','A delicious assortment of ladoos.'],
+              ['Dry Fruit Ladoos','A rich ladoo variety with dry fruits.'],
+              ['Poha Chivda','A crunchy, savoury snack.'],
+              ['Shankarpale','A much-loved traditional teatime treat.']
+            ].map(([name, description]) => <article className="snack-card" key={name}>
+              <span className="snack-dot"><Leaf size={17}/></span>
+              <div><h3>{name}</h3><p>{description}</p></div>
+            </article>)}
+          </div>
+          <div className="snacks-note">
+            <p><strong>Looking for something else?</strong> Other homemade items can also be prepared as per your requirements.</p>
+            <a className="btn btn-primary" href={`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(`Hello ${BUSINESS.name}, I would like to enquire about homemade snacks and sweets. Please share the available options and pricing.`)}`} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowUpRight size={16}/></a>
+          </div>
+        </section>
+
         <section className="timing-section">
           <div className="timing-inner">
             <div><div className="eyebrow light"><span className="eyebrow-line"/> DAILY TIFFIN SERVICE</div><h2>Your meal,<br/><em>right on time.</em></h2><p>Freshly prepared meals for your everyday routine.</p></div>
@@ -112,11 +137,12 @@ function App() {
         <section className="gallery-section section" id="gallery">
           <div className="section-heading"><div className="eyebrow"><span className="eyebrow-line"/> A TASTE OF HOME</div><h2>Made to bring<br/><em>you back for more.</em></h2></div>
           <div className="gallery-grid">
+            <img className="gallery-signboard" src="/images/yogeshwari-shop-signboard.webp" alt="Yogeshwari Poli Bhaji Kendra shop signboard"/>
             <img className="gallery-large" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85" alt="Indian thali meal"/>
             <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85" alt="Fresh vegetarian meal"/>
             <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=85" alt="Indian curry and flatbread"/>
           </div>
-          <p className="gallery-note">Serving simple, satisfying meals with a homemade touch.</p>
+          <p className="gallery-note">Our shop, our food, and a little homemade happiness.</p>
         </section>
 
         <section className="contact-section" id="contact">
@@ -126,7 +152,7 @@ function App() {
             </div>
             <div className="contact-details">
               <div className="contact-item"><span><Phone/></span><div><small>CALL / WHATSAPP</small><a href={`tel:${BUSINESS.phoneDisplay}`}>{BUSINESS.phoneDisplay}</a></div></div>
-              <div className="contact-item"><span><MapPin/></span><div><small>VISIT / PICK UP</small><p>{BUSINESS.address}</p><a className="map-link" href="https://www.google.com/maps/search/?api=1&query=C+Wing+Room+005+Shree+Morya+Complex+Thakurli+East+421201" target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={14}/></a></div></div>
+              <div className="contact-item"><span><MapPin/></span><div><small>VISIT / PICK UP</small><p>{BUSINESS.address}</p><a className="map-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS.address)}`} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={14}/></a></div></div>
               <div className="contact-item"><span><Truck/></span><div><small>DELIVERY OPTIONS</small><p>Home delivery or customer pickup</p></div></div>
             </div>
           </div>
